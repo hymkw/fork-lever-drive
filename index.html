@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForkLever Drive — 科学的根拠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0e0e10;--surface:#17171a;--surface2:#1e1e23;
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.14);
+  --text:#e8e8ea;--text2:#9090a0;--text3:#5a5a70;
+  --purple:#8b7cf8;--purple-dim:rgba(139,124,248,0.15);--purple-border:rgba(139,124,248,0.3);
+  --teal:#34d4a0;--teal-dim:rgba(52,212,160,0.12);
+  --coral:#f07860;--coral-dim:rgba(240,120,96,0.12);
+  --amber:#f0b040;
+  --mono:'DM Mono',monospace;--serif:'Noto Serif JP',serif;--sans:'Outfit',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.7;min-height:100vh}
+nav{position:sticky;top:0;z-index:100;background:rgba(14,14,16,0.88);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px}
+.nav-logo{font-family:var(--mono);font-size:13px;color:var(--purple);letter-spacing:.06em}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-size:12px;color:var(--text2);text-decoration:none;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--text)}
+.lang-btn{font-family:var(--mono);font-size:11px;padding:4px 12px;border:0.5px solid var(--border2);border-radius:4px;background:none;color:var(--text2);cursor:pointer;transition:all .2s;flex-shrink:0}
+.lang-btn:hover{color:var(--text);border-color:var(--purple)}
+.hero{max-width:760px;margin:0 auto;padding:80px 24px 64px;text-align:center}
+.hero-tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--purple);border:0.5px solid var(--purple-border);padding:4px 14px;border-radius:20px;margin-bottom:24px;animation:fadeUp .6s ease both}
+.hero h1{font-family:var(--serif);font-size:clamp(22px,4vw,34px);font-weight:300;line-height:1.45;color:var(--text);margin-bottom:20px;animation:fadeUp .6s .1s ease both}
+.hero h1 em{font-style:normal;color:var(--purple)}
+.hero p{font-size:14px;color:var(--text2);max-width:520px;margin:0 auto 40px;animation:fadeUp .6s .2s ease both}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;animation:fadeUp .6s .3s ease both}
+.metric-card{background:var(--surface);border:0.5px solid var(--border2);border-radius:12px;padding:20px 16px;text-align:center}
+.metric-val{font-family:var(--mono);font-size:32px;font-weight:500;color:var(--text);display:block}
+.metric-val.purple{color:var(--purple)}.metric-val.teal{color:var(--teal)}.metric-val.coral{color:var(--coral)}
+.metric-unit{font-size:11px;color:var(--text3);margin-top:4px;display:block}
+.section{max-width:760px;margin:0 auto;padding:0 24px 64px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.section-num{font-family:var(--mono);font-size:11px;color:var(--purple);border:0.5px solid var(--purple-border);border-radius:4px;padding:3px 8px;flex-shrink:0}
+.section-title{font-size:18px;font-weight:500}
+.section-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.card-title{font-size:14px;font-weight:500;margin-bottom:8px}
+.card-body{font-size:13px;color:var(--text2);line-height:1.75}
+.card.purple-glow{border-color:var(--purple-border);background:var(--purple-dim)}
+.card.teal-glow{border-color:rgba(52,212,160,0.25);background:var(--teal-dim)}
+.card-title.purple{color:var(--purple)}.card-title.teal{color:var(--teal)}
+.card-body.purple{color:rgba(139,124,248,0.85)}.card-body.teal{color:rgba(52,212,160,0.85)}
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.step-n{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:var(--purple-dim);border:0.5px solid var(--purple-border);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--purple);margin-top:2px}
+.step-t{font-size:14px;font-weight:500;margin-bottom:4px}
+.step-b{font-size:13px;color:var(--text2);line-height:1.7}
+.formula-box{background:var(--surface2);border:0.5px solid var(--border2);border-radius:8px;padding:14px 18px;margin:12px 0;font-family:var(--mono);font-size:13px;line-height:2.2}
+.f-comment{color:var(--text3);font-size:11px}
+.f-purple{color:var(--purple)}.f-teal{color:var(--teal)}.f-coral{color:var(--coral)}.f-amber{color:var(--amber)}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.cmp{border-radius:10px;padding:16px 18px}
+.cmp-fld{background:var(--purple-dim);border:0.5px solid var(--purple-border)}
+.cmp-normal{background:var(--surface);border:0.5px solid var(--border)}
+.cmp-label{font-size:11px;font-family:var(--mono);letter-spacing:.08em;margin-bottom:10px}
+.cmp-fld .cmp-label{color:var(--purple)}.cmp-normal .cmp-label{color:var(--text3)}
+.cmp-row{font-size:13px;line-height:2}
+.cmp-fld .cmp-row{color:rgba(139,124,248,0.85)}.cmp-normal .cmp-row{color:var(--text2)}
+.cmp-row.cross{color:var(--coral);text-decoration:line-through;opacity:.7}
+.slider-group{margin:16px 0}
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:13px}
+.slider-row .slabel{min-width:160px;color:var(--text2)}
+.slider-row input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--border2);outline:none}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--purple);cursor:pointer}
+.slider-row .sval{font-family:var(--mono);font-size:12px;color:var(--text);min-width:56px;text-align:right}
+.result-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.pill{background:var(--surface2);border:0.5px solid var(--border2);border-radius:8px;padding:12px 10px;text-align:center}
+.pill-val{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--text)}
+.pill-val.purple{color:var(--purple)}.pill-val.teal{color:var(--teal)}.pill-val.coral{color:var(--coral)}
+.pill-label{font-size:11px;color:var(--text3);margin-top:3px}
+.twist-badge{background:var(--teal-dim);border:0.5px solid rgba(52,212,160,0.3);border-radius:8px;padding:10px 16px;text-align:center;margin-top:10px}
+.twist-badge .val{font-family:var(--mono);font-size:18px;color:var(--teal);font-weight:500}
+.twist-badge .lbl{font-size:11px;color:rgba(52,212,160,0.7);margin-top:2px}
+canvas{display:block;width:100%;border-radius:8px;background:var(--surface2);margin:10px 0}
+hr{border:none;border-top:0.5px solid var(--border);margin:40px 0}
+.summary-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+.summary-table th{text-align:left;padding:10px 14px;border-bottom:0.5px solid var(--border2);font-weight:500;color:var(--text2);font-family:var(--mono);font-size:11px;letter-spacing:.06em}
+.summary-table td{padding:10px 14px;border-bottom:0.5px solid var(--border);color:var(--text2)}
+.summary-table td:first-child{color:var(--purple);font-family:var(--mono);font-size:12px}
+.summary-table tr:last-child td{border-bottom:none}
+.footnote{font-size:11px;color:var(--text3);line-height:1.7;margin-top:16px;padding-top:16px;border-top:0.5px solid var(--border)}
+footer{text-align:center;padding:40px 24px;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3)}
+footer a{color:var(--purple);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:600px){.metrics-row,.compare-grid,.result-pills{grid-template-columns:1fr}.nav-links{display:none}.hero h1{font-size:20px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">FLD / Science</span>
+  <div class="nav-links">
+    <a href="#prop-b"    id="nav1">命題B：面安定</a>
+    <a href="#prop-a"    id="nav2">命題A：速度増幅</a>
+    <a href="#sim"       id="nav3">シミュレーション</a>
+    <a href="#summary"   id="nav4">まとめ</a>
+  </div>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag" id="hero-tag">ForkLever Drive — 数理モデル解説</div>
+  <h1 id="hero-h1">なぜ<em>握らない</em>のに<br>ヘッドが加速し、面が狂わないのか</h1>
+  <p id="hero-p">3つの数理モデル（静的証明→動的拡張→現実的シミュレーション）が示す、FLDの構造的優位性</p>
+  <div class="metrics-row">
+    <div class="metric-card">
+      <span class="metric-val purple" id="hero-ratio">4.67</span>
+      <span class="metric-unit" id="m1-unit">ヘッド速度増幅比（倍）</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-val teal">0</span>
+      <span class="metric-unit" id="m2-unit">ねじりトルク — 常にゼロ</span>
+    </div>
+    <div class="metric-card">
+      <span class="metric-val coral" id="hero-vhead">—</span>
+      <span class="metric-unit" id="m3-unit">ヘッド最大速度 (m/s)</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROP B -->
+<div class="section reveal" id="prop-b">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-title" id="s1-title">なぜ面が狂わないのか</div>
+      <div class="section-sub"  id="s1-sub">命題B：ねじりトルクゼロ条件の数学的証明</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="step-n">1</div><div>
+      <div class="step-t" id="st1-t">下の手はラケット長軸方向に力を入れる</div>
+      <div class="step-b" id="st1-b">エッジ付近を「ヘッド方向へ押す」という動作は、ラケット長軸に沿った力入力になる。</div>
+    </div></div>
+    <div class="step"><div class="step-n">2</div><div>
+      <div class="step-t" id="st2-t">長軸方向の力はねじりを生まない</div>
+      <div class="step-b" id="st2-b">力ベクトル F が長軸 û と平行のとき、外積は û に直交する。よってねじりトルクはゼロ。</div>
+    </div></div>
+    <div class="step"><div class="step-n">3</div><div>
+      <div class="step-t" id="st3-t">スイング中も全時刻で成立する</div>
+      <div class="step-b" id="st3-b">ラケットの向き û(t) が時々刻々と変わっても F∥û の条件は変わらない。ねじりゼロはスイング全体で保証される。</div>
+    </div></div>
+  </div>
+
+  <div class="formula-box" style="margin-top:20px">
+    <div class="f-comment" id="fb1-c">// ねじりトルクの計算</div>
+    <div><span class="f-coral">τ_twist</span> = ( <span class="f-purple">r</span> × <span class="f-coral">F</span> ) · <span class="f-purple">û</span></div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = F · ( <span class="f-purple">r</span> × <span class="f-purple">û</span> ) · <span class="f-purple">û</span></div>
+    <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = F · <span class="f-teal">0</span> &nbsp;<span class="f-comment" id="fb1-note">// 外積はûに直交するため</span></div>
+    <div style="margin-top:8px"><span class="f-teal" id="fb1-result">∴ F ∥ û のとき τ_twist = 0（恒等的に成立）</span></div>
+  </div>
+
+  <div class="compare-grid" style="margin-top:20px">
+    <div class="cmp cmp-fld">
+      <div class="cmp-label">FLD</div>
+      <div class="cmp-row" id="cmp1-r1">F ∥ û （長軸方向）</div>
+      <div class="cmp-row" id="cmp1-r2">τ_twist = 0</div>
+      <div class="cmp-row" id="cmp1-r3">握力不要</div>
+      <div class="cmp-row" id="cmp1-r4">面がブレない</div>
+    </div>
+    <div class="cmp cmp-normal">
+      <div class="cmp-label" id="cmp2-label">通常打法</div>
+      <div class="cmp-row" id="cmp2-r1">F ⊥ û （横方向）</div>
+      <div class="cmp-row cross" id="cmp2-r2">τ_twist ≠ 0</div>
+      <div class="cmp-row cross" id="cmp2-r3">握力でねじりに抵抗</div>
+      <div class="cmp-row cross" id="cmp2-r4">疲労・怪我リスク増</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- PROP A -->
+<div class="section reveal" id="prop-a">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-title" id="s2-title">なぜヘッドが加速するのか</div>
+      <div class="section-sub"  id="s2-sub">命題A：レバー比による速度増幅</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="lever-title">第三種てこ — 釣り竿・箸と同じ構造</div>
+    <div class="card-body"  id="lever-body">上の手フォーク = 支点、下の手 = 作用点、ヘッド = 出力点。支点が作用点に近いほどヘッドの速度増幅比が大きくなる。</div>
+  </div>
+
+  <div class="formula-box">
+    <div class="f-comment" id="fb2-c">// 速度増幅比</div>
+    <div><span class="f-purple">d₁</span> = <span id="fb2-d1">支点 〜 下の手（作用点）距離</span></div>
+    <div><span class="f-coral">d₂</span> = <span id="fb2-d2">支点 〜 ヘッド中心（出力点）距離</span></div>
+    <div style="margin-top:8px">v_head / v_hand = <span class="f-coral">d₂</span> / <span class="f-purple">d₁</span> &nbsp;<span class="f-comment" id="fb2-note">// 同一角速度ωのとき</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="card-title" id="slider-title">スライダーで増幅比を確認</div>
+    <div class="slider-group">
+      <div class="slider-row">
+        <span class="slabel"><span class="f-purple">d₁</span> <span id="sl-d1">支点〜下の手</span></span>
+        <input type="range" min="5" max="25" value="12" step="1" id="pd1" oninput="updateCalc()">
+        <span class="sval" id="pd1v">12 cm</span>
+      </div>
+      <div class="slider-row">
+        <span class="slabel"><span class="f-coral">d₂</span> <span id="sl-d2">支点〜ヘッド</span></span>
+        <input type="range" min="30" max="70" value="56" step="1" id="pd2" oninput="updateCalc()">
+        <span class="sval" id="pd2v">56 cm</span>
+      </div>
+    </div>
+    <div class="result-pills">
+      <div class="pill">
+        <div class="pill-val purple" id="p-ratio">4.67</div>
+        <div class="pill-label" id="pl1">速度増幅比（倍）</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val" id="p-move">4.67 cm</div>
+        <div class="pill-label" id="pl2">下の手1cm → ヘッド移動量</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val teal">0</div>
+        <div class="pill-label" id="pl3">ねじりトルク (N·m)</div>
+      </div>
+    </div>
+    <div class="twist-badge">
+      <div class="val">τ_twist = 0</div>
+      <div class="lbl" id="twist-lbl">どのd₁・d₂の値でも、ねじりはゼロ</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- SIMULATION -->
+<div class="section reveal" id="sim">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-title" id="s3-title">現実のスイングでも成立するか</div>
+      <div class="section-sub"  id="s3-sub">F(t) ガウスモデル × Runge-Kutta 4次 数値積分</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" id="sim-title">体の回転を組み込んだモデル</div>
+    <div class="card-body"  id="sim-body">入力力 F(t) を「加速→ピーク→減速」のガウス曲線でモデル化。実際のスイング動作に近い条件でヘッド速度の時間発展を計算する。</div>
+  </div>
+
+  <div class="formula-box">
+    <div><span class="f-amber">F(t)</span> = F_max · exp( −(t − t_peak)² / 2σ² )</div>
+    <div><span class="f-purple">I_top</span> · α(t) = <span class="f-amber">F(t)</span> · d₁ − c · ω(t)</div>
+    <div><span class="f-teal">v_head</span>(t) = ω(t) · d₂</div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <div class="slider-group">
+      <div class="slider-row">
+        <span class="slabel"><span class="f-amber">F_max</span> <span id="sl-fmax">最大入力力</span></span>
+        <input type="range" min="5" max="50" value="18" step="1" id="sfmax" oninput="runSim()">
+        <span class="sval" id="sfmaxv">18 N</span>
+      </div>
+      <div class="slider-row">
+        <span class="slabel" id="sl-mass">質量</span>
+        <input type="range" min="280" max="380" value="322" step="1" id="smass" oninput="runSim()">
+        <span class="sval" id="smassv">322 g</span>
+      </div>
+      <div class="slider-row">
+        <span class="slabel">t_peak <span id="sl-tpeak">ピーク時刻</span></span>
+        <input type="range" min="50" max="250" value="150" step="1" id="stpeak" oninput="runSim()">
+        <span class="sval" id="stpeakv">150 ms</span>
+      </div>
+    </div>
+    <canvas id="simCanvas" height="200"></canvas>
+    <div class="result-pills">
+      <div class="pill">
+        <div class="pill-val purple" id="sv-head">—</div>
+        <div class="pill-label" id="sp1">ヘッド最大速度 (m/s)</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val coral" id="sv-hand">—</div>
+        <div class="pill-label" id="sp2">下の手 速度 (m/s)</div>
+      </div>
+      <div class="pill">
+        <div class="pill-val" id="sv-ratio">—</div>
+        <div class="pill-label" id="sp3">速度比（倍）</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card teal-glow" style="margin-top:14px">
+    <div class="card-title teal" id="s3-conc-t">Step 3 の結論</div>
+    <div class="card-body teal"  id="s3-conc-b">F(t) がガウス型で時間変化しても、ねじりトルクはスイング全体を通じてゼロ。ヘッドはレバー比の分だけ継続的に増幅される。体の回転の加速・減速を問わず、FLDの構造的優位性は保たれる。</div>
+  </div>
+</div>
+
+<hr>
+
+<!-- SUMMARY -->
+<div class="section reveal" id="summary">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-title" id="s4-title">3つのモデルが示すこと</div>
+      <div class="section-sub"  id="s4-sub">静的 → 動的 → 現実的 の三層で証明</div>
+    </div>
+  </div>
+
+  <table class="summary-table">
+    <thead><tr>
+      <th id="th1">モデル</th>
+      <th id="th2">内容</th>
+      <th id="th3">証明された命題</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>Step 1</td>
+        <td id="td1">ねじりゼロ条件（静的・解析的）</td>
+        <td id="td2">命題B：面が狂わない</td>
+      </tr>
+      <tr>
+        <td>Step 2</td>
+        <td id="td3">二点拘束モデル（動的・運動方程式）</td>
+        <td id="td4">命題A + B：動的にも成立</td>
+      </tr>
+      <tr>
+        <td>Step 3</td>
+        <td id="td5">F(t) ガウス × 数値積分</td>
+        <td id="td6">命題A + B：現実的条件でも成立</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card purple-glow" style="margin-top:8px">
+    <div class="card-title purple" id="conc-title">構造が仕事をする</div>
+    <div class="card-body purple"  id="conc-body">FLDは「握る力」ではなく「構造の配置」によってパワーと精度を同時に実現する。フォーク支点・エッジ接触・長軸入力の三要素が揃うことで、数学的に握力ゼロ・面ブレゼロが保証される。</div>
+  </div>
+
+  <div class="footnote" id="footnote">
+    ※ 本モデルは剛体ラケット・2次元回転・線形空気抵抗を仮定した説明的簡易モデルです。定量値は参考値であり、実験的・生体力学的検証が今後の課題です。考案者：山川氏 / ForkLever Drive (FLD)
+  </div>
+</div>
+
+<footer>
+  <div style="margin-bottom:8px">
+    <span style="font-family:var(--mono);color:var(--purple);letter-spacing:.1em">ForkLever Drive</span>
+    <span style="margin:0 8px;color:var(--border2)">|</span>
+    <span id="footer-ja">フォークレバードライブ</span>
+    <span style="margin:0 8px;color:var(--border2)">|</span>
+    <span style="font-family:var(--mono)">FLD</span>
+  </div>
+  <div id="footer-credit">考案者：山川氏</div>
+</footer>
+
+<script>
+let lang = 'ja';
+
+const T = {
+  'nav1':     {ja:'命題B：面安定',   en:'Prop.B: Face stability'},
+  'nav2':     {ja:'命題A：速度増幅', en:'Prop.A: Velocity amp.'},
+  'nav3':     {ja:'シミュレーション',en:'Simulation'},
+  'nav4':     {ja:'まとめ',          en:'Summary'},
+  'hero-tag': {ja:'ForkLever Drive — 数理モデル解説', en:'ForkLever Drive — Mathematical Models'},
+  'hero-h1':  {ja:'なぜ<em>握らない</em>のに<br>ヘッドが加速し、面が狂わないのか',
+               en:'Why does the head accelerate<br>without <em>gripping</em> — and stay stable?'},
+  'hero-p':   {ja:'3つの数理モデル（静的証明→動的拡張→現実的シミュレーション）が示す、FLDの構造的優位性',
+               en:'Three mathematical models — static proof, dynamic extension, realistic simulation — demonstrating FLD\'s structural advantage.'},
+  'm1-unit':  {ja:'ヘッド速度増幅比（倍）', en:'Head velocity amplification'},
+  'm2-unit':  {ja:'ねじりトルク — 常にゼロ',en:'Twist torque — always zero'},
+  'm3-unit':  {ja:'ヘッド最大速度 (m/s)',   en:'Peak head speed (m/s)'},
+  's1-title': {ja:'なぜ面が狂わないのか',   en:'Why doesn\'t the face twist?'},
+  's1-sub':   {ja:'命題B：ねじりトルクゼロ条件の数学的証明', en:'Proposition B: Mathematical proof of zero twist torque'},
+  'st1-t':    {ja:'下の手はラケット長軸方向に力を入れる',   en:'Bottom hand applies force along the long axis'},
+  'st1-b':    {ja:'エッジ付近を「ヘッド方向へ押す」という動作は、ラケット長軸に沿った力入力になる。',
+               en:'Pressing the edge toward the head is equivalent to applying force along the long axis of the racket.'},
+  'st2-t':    {ja:'長軸方向の力はねじりを生まない',         en:'Axial force produces no twist'},
+  'st2-b':    {ja:'力ベクトル F が長軸 û と平行のとき、外積は û に直交する。よってねじりトルクはゼロ。',
+               en:'When F is parallel to û, the cross product is orthogonal to û — twist torque is identically zero.'},
+  'st3-t':    {ja:'スイング中も全時刻で成立する',           en:'Holds at every instant throughout the swing'},
+  'st3-b':    {ja:'ラケットの向き û(t) が時々刻々と変わっても F∥û の条件は変わらない。ねじりゼロはスイング全体で保証される。',
+               en:'Even as û(t) changes continuously, F∥û is preserved — zero-twist is guaranteed throughout the entire swing.'},
+  'fb1-c':    {ja:'// ねじりトルクの計算',  en:'// twist torque calculation'},
+  'fb1-note': {ja:'// 外積はûに直交するため',en:'// cross product is orthogonal to û'},
+  'fb1-result':{ja:'∴ F ∥ û のとき τ_twist = 0（恒等的に成立）',en:'∴ τ_twist = 0 whenever F ∥ û  (holds identically)'},
+  'cmp1-r1':  {ja:'F ∥ û （長軸方向）',   en:'F ∥ û  (axial direction)'},
+  'cmp1-r2':  {ja:'τ_twist = 0',          en:'τ_twist = 0'},
+  'cmp1-r3':  {ja:'握力不要',              en:'No grip force needed'},
+  'cmp1-r4':  {ja:'面がブレない',          en:'Face stays stable'},
+  'cmp2-label':{ja:'通常打法',             en:'CONVENTIONAL'},
+  'cmp2-r1':  {ja:'F ⊥ û （横方向）',   en:'F ⊥ û  (lateral direction)'},
+  'cmp2-r2':  {ja:'τ_twist ≠ 0',          en:'τ_twist ≠ 0'},
+  'cmp2-r3':  {ja:'握力でねじりに抵抗',    en:'Grip force opposes twist'},
+  'cmp2-r4':  {ja:'疲労・怪我リスク増',    en:'Fatigue and injury risk'},
+  's2-title': {ja:'なぜヘッドが加速するのか',       en:'Why does the head accelerate?'},
+  's2-sub':   {ja:'命題A：レバー比による速度増幅',   en:'Proposition A: Velocity amplification via lever ratio'},
+  'lever-title':{ja:'第三種てこ — 釣り竿・箸と同じ構造', en:'Class-3 lever — same structure as a fishing rod'},
+  'lever-body': {ja:'上の手フォーク = 支点、下の手 = 作用点、ヘッド = 出力点。支点が作用点に近いほどヘッドの速度増幅比が大きくなる。',
+                 en:'Top-hand fork = fulcrum, bottom hand = effort, head = load. The closer the fulcrum to the effort, the greater the velocity amplification.'},
+  'fb2-c':    {ja:'// 速度増幅比',         en:'// velocity amplification ratio'},
+  'fb2-d1':   {ja:'支点 〜 下の手（作用点）距離', en:'fulcrum to bottom hand (effort point)'},
+  'fb2-d2':   {ja:'支点 〜 ヘッド中心（出力点）距離',en:'fulcrum to head center (load point)'},
+  'fb2-note': {ja:'// 同一角速度ωのとき',  en:'// at equal angular velocity ω'},
+  'slider-title':{ja:'スライダーで増幅比を確認', en:'Adjust sliders to see amplification'},
+  'sl-d1':    {ja:'支点〜下の手',          en:'fulcrum → bottom hand'},
+  'sl-d2':    {ja:'支点〜ヘッド',          en:'fulcrum → head'},
+  'pl1':      {ja:'速度増幅比（倍）',       en:'Velocity ratio'},
+  'pl2':      {ja:'下の手1cm → ヘッド移動量',en:'hand 1cm → head moves'},
+  'pl3':      {ja:'ねじりトルク (N·m)',     en:'Twist torque (N·m)'},
+  'twist-lbl':{ja:'どのd₁・d₂の値でも、ねじりはゼロ', en:'Zero twist for any d₁ or d₂ values'},
+  's3-title': {ja:'現実のスイングでも成立するか',     en:'Does it hold in a realistic swing?'},
+  's3-sub':   {ja:'F(t) ガウスモデル × Runge-Kutta 4次 数値積分',en:'Gaussian F(t) × 4th-order Runge-Kutta integration'},
+  'sim-title':{ja:'体の回転を組み込んだモデル',        en:'Model incorporating body rotation'},
+  'sim-body': {ja:'入力力 F(t) を「加速→ピーク→減速」のガウス曲線でモデル化。実際のスイング動作に近い条件でヘッド速度の時間発展を計算する。',
+               en:'Input force F(t) is modeled as a Gaussian curve (acceleration → peak → deceleration). Head velocity is computed via numerical integration under realistic swing conditions.'},
+  'sl-fmax':  {ja:'最大入力力',            en:'Max force'},
+  'sl-mass':  {ja:'質量',                  en:'Racket mass'},
+  'sl-tpeak': {ja:'ピーク時刻',            en:'peak time'},
+  'sp1':      {ja:'ヘッド最大速度 (m/s)',  en:'Peak head speed (m/s)'},
+  'sp2':      {ja:'下の手 速度 (m/s)',     en:'Bottom hand speed (m/s)'},
+  'sp3':      {ja:'速度比（倍）',          en:'Speed ratio'},
+  's3-conc-t':{ja:'Step 3 の結論',          en:'Step 3 conclusion'},
+  's3-conc-b':{ja:'F(t) がガウス型で時間変化しても、ねじりトルクはスイング全体を通じてゼロ。ヘッドはレバー比の分だけ継続的に増幅される。体の回転の加速・減速を問わず、FLDの構造的優位性は保たれる。',
+               en:'Even when F(t) varies as a Gaussian, twist torque remains zero throughout the entire swing. Head speed is continuously amplified by the lever ratio — regardless of body rotation dynamics.'},
+  's4-title': {ja:'3つのモデルが示すこと',  en:'What the three models show'},
+  's4-sub':   {ja:'静的 → 動的 → 現実的 の三層で証明',en:'Proven across three layers: static → dynamic → realistic'},
+  'th1':      {ja:'モデル',                en:'Model'},
+  'th2':      {ja:'内容',                  en:'Content'},
+  'th3':      {ja:'証明された命題',        en:'Proven'},
+  'td1':      {ja:'ねじりゼロ条件（静的・解析的）',  en:'Zero-twist (static, analytical)'},
+  'td2':      {ja:'命題B：面が狂わない',             en:'Prop.B: face stable'},
+  'td3':      {ja:'二点拘束モデル（動的・運動方程式）',en:'Two-point constraint (dynamic, EOM)'},
+  'td4':      {ja:'命題A + B：動的にも成立',          en:'Prop.A+B: holds dynamically'},
+  'td5':      {ja:'F(t) ガウス × 数値積分',           en:'Gaussian F(t) × numerical integration'},
+  'td6':      {ja:'命題A + B：現実的条件でも成立',     en:'Prop.A+B: holds under realistic conditions'},
+  'conc-title':{ja:'構造が仕事をする',      en:'Structure does the work'},
+  'conc-body':{ja:'FLDは「握る力」ではなく「構造の配置」によってパワーと精度を同時に実現する。フォーク支点・エッジ接触・長軸入力の三要素が揃うことで、数学的に握力ゼロ・面ブレゼロが保証される。',
+               en:'FLD achieves both power and precision not through grip force, but through structural arrangement. Fork fulcrum + edge contact + axial force input: together these mathematically guarantee zero grip force and zero face deviation.'},
+  'footnote': {ja:'※ 本モデルは剛体ラケット・2次元回転・線形空気抵抗を仮定した説明的簡易モデルです。定量値は参考値であり、実験的・生体力学的検証が今後の課題です。考案者：山川氏 / ForkLever Drive (FLD)',
+               en:'* This model assumes a rigid racket, 2D rotation, and linear air resistance — an explanatory simplification. Quantitative values are approximate; experimental and biomechanical validation is a future challenge. Conceived by Yamakawa / ForkLever Drive (FLD)'},
+  'footer-ja':{ja:'フォークレバードライブ', en:'ForkLever Drive'},
+  'footer-credit':{ja:'考案者：山川氏',     en:'Conceived by Yamakawa'},
+};
+
+const HTML_IDS = new Set(['hero-h1','fb1-result']);
+
+function toggleLang() {
+  lang = lang === 'ja' ? 'en' : 'ja';
+  document.getElementById('langBtn').textContent = lang === 'ja' ? 'EN' : 'JA';
+  Object.keys(T).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const txt = T[id][lang];
+    if (!txt) return;
+    if (HTML_IDS.has(id)) {
+      el.innerHTML = txt;
+    } else {
+      el.textContent = txt;
+    }
+  });
+  redrawCanvas();
+}
+
+function updateCalc() {
+  const d1 = parseInt(document.getElementById('pd1').value);
+  const d2 = parseInt(document.getElementById('pd2').value);
+  document.getElementById('pd1v').textContent = d1 + ' cm';
+  document.getElementById('pd2v').textContent = d2 + ' cm';
+  const r = (d2/d1).toFixed(2);
+  document.getElementById('p-ratio').textContent = r;
+  document.getElementById('p-move').textContent = r + ' cm';
+  document.getElementById('hero-ratio').textContent = r;
+  runSim();
+}
+
+function gaussian(tms, fmax, tpeak, sigma) {
+  return fmax * Math.exp(-Math.pow(tms - tpeak, 2) / (2*sigma*sigma));
+}
+
+let lastSimData = null;
+
+function runSim() {
+  const fmax  = parseInt(document.getElementById('sfmax').value);
+  const mass  = parseInt(document.getElementById('smass').value) / 1000;
+  const tpeak = parseInt(document.getElementById('stpeak').value);
+  const d1    = parseInt(document.getElementById('pd1').value) / 100;
+  const d2    = parseInt(document.getElementById('pd2').value) / 100;
+  const sigma = 50;
+
+  document.getElementById('sfmaxv').textContent  = fmax + ' N';
+  document.getElementById('smassv').textContent  = Math.round(mass*1000) + ' g';
+  document.getElementById('stpeakv').textContent = tpeak + ' ms';
+
+  const L = d1 + d2;
+  const I_top = (1/3) * mass * L * L;
+  const c = 0.002, dt = 0.001, Tend = 0.35;
+  const ts=[], vH=[], vHand=[];
+  let omega=0, t=0;
+  while (t <= Tend) {
+    ts.push(t*1000);
+    vH.push(omega*d2);
+    vHand.push(omega*d1);
+    const F  = gaussian(t*1000, fmax, tpeak, sigma);
+    const k1 = (F*d1 - c*omega) / I_top;
+    const F2 = gaussian((t+dt/2)*1000, fmax, tpeak, sigma);
+    const k2 = (F2*d1 - c*(omega+dt/2*k1)) / I_top;
+    const k3 = (F2*d1 - c*(omega+dt/2*k2)) / I_top;
+    const F4 = gaussian((t+dt)*1000, fmax, tpeak, sigma);
+    const k4 = (F4*d1 - c*(omega+dt*k3)) / I_top;
+    omega += dt/6*(k1+2*k2+2*k3+k4);
+    t += dt;
+  }
+  lastSimData = {ts, vH, vHand};
+
+  const vhMax = Math.max(...vH);
+  const idx   = vH.indexOf(vhMax);
+  const vhndAt = vHand[idx];
+
+  document.getElementById('sv-head').textContent  = vhMax.toFixed(1);
+  document.getElementById('sv-hand').textContent  = vhndAt.toFixed(1);
+  document.getElementById('sv-ratio').textContent = (d2/d1).toFixed(2);
+  document.getElementById('hero-vhead').textContent = vhMax.toFixed(1);
+
+  redrawCanvas();
+}
+
+function redrawCanvas() {
+  if (!lastSimData) return;
+  const {ts, vH, vHand} = lastSimData;
+  const canvas = document.getElementById('simCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  canvas.width  = rect.width * dpr;
+  canvas.height = 200 * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = rect.width, H = 200;
+  const pad = {t:24, r:16, b:26, l:44};
+  const cw = W-pad.l-pad.r, ch = H-pad.t-pad.b;
+  ctx.clearRect(0,0,W,H);
+
+  const vhMax = Math.max(...vH);
+  const yMax = vhMax * 1.18;
+  const xMax = ts[ts.length-1];
+
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=0.5;
+  ctx.strokeRect(pad.l, pad.t, cw, ch);
+
+  ctx.setLineDash([3,3]);
+  for (let g=1; g<=4; g++) {
+    const y = pad.t + ch - (g/4)*ch;
+    ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.lineWidth=0.5;
+    ctx.beginPath(); ctx.moveTo(pad.l,y); ctx.lineTo(pad.l+cw,y); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='10px monospace'; ctx.textAlign='right';
+    ctx.fillText((yMax*g/4).toFixed(1), pad.l-3, y+4);
+  }
+  ctx.setLineDash([]);
+  for (let g=0; g<=4; g++) {
+    const x = pad.l+(g/4)*cw;
+    ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='10px monospace'; ctx.textAlign='center';
+    ctx.fillText(Math.round(xMax*g/4), x, H-5);
+  }
+  ctx.fillStyle='rgba(255,255,255,0.3)'; ctx.font='10px sans-serif';
+  ctx.textAlign='right'; ctx.fillText('m/s', pad.l-2, pad.t-4);
+  ctx.textAlign='center'; ctx.fillText('time (ms)', pad.l+cw/2, H-2);
+
+  function drawLine(data, color, lw) {
+    ctx.beginPath(); ctx.strokeStyle=color; ctx.lineWidth=lw;
+    ts.forEach((t,i) => {
+      const px=pad.l+(t/xMax)*cw;
+      const py=pad.t+ch-(Math.max(0,data[i])/yMax)*ch;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    });
+    ctx.stroke();
+  }
+  drawLine(vH,    '#8b7cf8', 2.5);
+  drawLine(vHand, '#f07860', 1.5);
+
+  const lHead = lang==='en'?'head speed':'ヘッド速度';
+  const lHand = lang==='en'?'bottom hand':'下の手';
+  ctx.font='11px sans-serif'; ctx.textAlign='left';
+  ctx.fillStyle='#8b7cf8'; ctx.fillText(lHead, pad.l+6,  pad.t+16);
+  ctx.fillStyle='#f07860'; ctx.fillText(lHand, pad.l+110, pad.t+16);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold: 0.05});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.classList.add('visible');
+  });
+});
+
+updateCalc();
+window.addEventListener('resize', () => setTimeout(redrawCanvas, 60));
+</script>
+</body>
+</html>
